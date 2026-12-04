@@ -3,6 +3,7 @@ import { HeroSection } from '@/components/hero/HeroSection';
 import { MainServicesSection } from '@/components/sections/MainServicesSection';
 import { PortfolioSection } from '@/components/sections/PortfolioSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
+import { CreativeStudioTeaserSection } from '@/components/sections/CreativeStudioTeaserSection';
 import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
 import { Footer } from '@/components/layout/Footer';
 
@@ -31,6 +32,9 @@ export default function Home() {
 
         {/* Section 4: How It Works — 4 Simple Steps */}
         <ProcessSection />
+
+        {/* Creative Studio division teaser (links to /creative-studio) */}
+        <CreativeStudioTeaserSection />
 
         {/* Section 5: Final CTA & Project Enquiry */}
         <FinalCtaSection />

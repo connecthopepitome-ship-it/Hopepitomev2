@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Menu, X, ArrowRight, BriefcaseBusiness, ExternalLink } from 'lucide-react';
+import { Menu, X, ArrowRight, BriefcaseBusiness, ExternalLink, Palette } from 'lucide-react';
 
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -81,6 +81,14 @@ export function Navigation() {
               <BriefcaseBusiness className="w-3.5 h-3.5 text-[#9D85FF]" />
               <span>Career Studio</span>
             </Link>
+
+            <Link
+              href="/creative-studio"
+              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-[#E8E2FF] hover:text-white transition-colors px-2.5 py-1 rounded-lg bg-white/5 border border-white/10"
+            >
+              <Palette className="w-3.5 h-3.5 text-[#9D85FF]" />
+              <span>Creative Studio</span>
+            </Link>
           </nav>
 
           {/* Primary Action CTA */}
@@ -139,6 +147,18 @@ export function Navigation() {
                 <span className="flex items-center gap-2">
                   <BriefcaseBusiness className="w-4 h-4 text-[#9D85FF]" />
                   <span>Hopepitome Career Studio</span>
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                href="/creative-studio"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-xl text-sm font-bold text-[#E8E2FF] bg-white/5 border border-white/10 flex items-center justify-between"
+              >
+                <span className="flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-[#9D85FF]" />
+                  <span>Hopepitome Creative Studio</span>
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
