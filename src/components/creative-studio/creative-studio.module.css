@@ -1,0 +1,179 @@
+/*
+ * HOPEPITOME CREATIVE STUDIO — SCOPED STYLES
+ * CSS Module: every selector is hashed by Next.js and only applies inside the
+ * Creative Studio page root. Nothing here touches global tokens or other pages.
+ */
+
+.root {
+  /* Palette — warm paper, ink and one restrained terracotta accent */
+  --cs-paper: #f4f0e8;
+  --cs-paper-deep: #ebe5d9;
+  --cs-card: #fbf9f4;
+  --cs-ink: #17150f;
+  --cs-ink-soft: #3f3b33;
+  --cs-muted: #5f5a4f;
+  --cs-line: rgba(23, 21, 15, 0.14);
+  --cs-line-strong: rgba(23, 21, 15, 0.28);
+  --cs-accent: #b6402a;
+  --cs-accent-deep: #96331f;
+  --cs-accent-soft: #f2dfd5;
+  --cs-sage: #dfe3d3;
+  --cs-night: #15140f;
+  --cs-night-soft: #23211b;
+  --cs-on-night: #f4f0e8;
+  --cs-on-night-muted: #bdb6a6;
+
+  --cs-serif: var(--cs-font-serif), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cs-paper);
+  color: var(--cs-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root ::selection {
+  background-color: var(--cs-ink);
+  color: var(--cs-paper);
+}
+
+.root section[id],
+.root [data-cs-anchor] {
+  scroll-margin-top: 84px;
+}
+
+/* Keep focused form controls clear of the fixed header */
+.root input,
+.root select,
+.root textarea {
+  scroll-margin-top: 140px;
+  scroll-margin-bottom: 40px;
+}
+
+/* Focus indicators — overrides the global violet ring inside this page only */
+.root a:focus-visible,
+.root button:focus-visible,
+.root input:focus-visible,
+.root select:focus-visible,
+.root textarea:focus-visible,
+.root summary:focus-visible,
+.root [tabindex]:focus-visible {
+  outline: 2px solid var(--cs-accent) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px rgba(182, 64, 42, 0.18) !important;
+}
+
+.night a:focus-visible,
+.night button:focus-visible,
+.night input:focus-visible,
+.night select:focus-visible,
+.night textarea:focus-visible {
+  outline-color: #f0b8a6 !important;
+}
+
+.serif {
+  font-family: var(--cs-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.wordmark {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Subtle paper grain — static, very low contrast */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hairline rule with tick marks, used between editorial sections */
+.rule {
+  height: 1px;
+  background: var(--cs-line);
+}
+
+/* Horizontal scroll strip for the portfolio filters on small screens */
+.scrollStrip {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scrollStrip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native <details> FAQ marker */
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faqIcon {
+  transition: transform 0.25s ease;
+}
+.faq[open] .faqIcon {
+  transform: rotate(45deg);
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  border-radius: 2px;
+  border: 1px solid var(--cs-line-strong);
+  background: #fffdf9;
+  color: var(--cs-ink);
+  padding: 0.75rem 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.field::placeholder {
+  color: #7a7466;
+}
+.field:hover {
+  border-color: var(--cs-ink-soft);
+}
+.field[aria-invalid='true'] {
+  border-color: var(--cs-accent);
+  background: #fff7f3;
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2317150f' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
