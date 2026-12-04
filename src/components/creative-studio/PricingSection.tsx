@@ -1,30 +1,13 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Minus } from 'lucide-react';
-import { COUNTRIES, formatPrice, PLAN_EXCLUSIONS, PLANS } from '@/lib/creative-studio/data';
-import { CountrySelector } from './CountrySelector';
+import { PLAN_EXCLUSIONS, PLANS } from '@/lib/creative-studio/data';
 import { useStudio } from './StudioContext';
 import styles from './creative-studio.module.css';
 import { buttonStyles, Container, cx, SectionHeading } from './ui';
 
-export function AnimatedPrice({ value, className }: { value: string; className?: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.span
-      key={value}
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-    >
-      {value}
-    </motion.span>
-  );
-}
-
 export function PricingSection() {
-  const { country, requestQuote } = useStudio();
+  const { requestQuote } = useStudio();
 
   return (
     <section id="pricing" aria-labelledby="cs-pricing-title" className="bg-[var(--cs-card)] py-20 sm:py-28">
@@ -38,17 +21,8 @@ export function PricingSection() {
               Predictable plans, <em className="italic">clear deliverables.</em>
             </>
           }
-          intro="Fixed monthly deliverables so you always know what is coming. Switch between India and UAE to see the prices for your market."
-          aside={
-            <div className="mt-6">
-              <CountrySelector />
-            </div>
-          }
+          intro="Fixed monthly deliverables at competitive rates, so you always know what is coming. Tell us about your business and we will send a tailored quotation for India or the UAE."
         />
-
-        <p className="sr-only" aria-live="polite">
-          Showing prices for {COUNTRIES[country].label} in {COUNTRIES[country].currency}.
-        </p>
 
         <ul className="mt-14 grid gap-px border border-[var(--cs-line)] bg-[var(--cs-line)] lg:grid-cols-3">
           {PLANS.map((plan) => {
@@ -69,13 +43,8 @@ export function PricingSection() {
                   {plan.tagline}
                 </p>
 
-                <p className="mt-8 flex items-baseline gap-2">
-                  <AnimatedPrice value={formatPrice(country, plan.prices[country])} className={cx(styles.serif, 'text-[3.25rem] leading-none tracking-tight')} />
-                  <span className={cx('text-[0.9375rem]', dark ? 'text-[var(--cs-on-night-muted)]' : 'text-[var(--cs-muted)]')}>/ month</span>
-                </p>
-                <p className={cx('mt-2 text-[0.75rem]', dark ? 'text-[var(--cs-on-night-muted)]' : 'text-[var(--cs-muted)]')}>
-                  {country === 'AE' ? 'UAE pricing · equivalent deliverables' : 'India pricing'}
-                </p>
+                <p className={cx(styles.eyebrow, 'mt-8', dark ? 'text-[#f0b8a6]' : 'text-[var(--cs-accent-deep)]')}>Competitive monthly rates</p>
+                <p className={cx(styles.serif, 'mt-2 text-[2.25rem] leading-none')}>Quote on request</p>
 
                 <ul className={cx('mt-8 flex-1 space-y-3 border-t pt-6', dark ? 'border-white/15' : 'border-[var(--cs-line)]')}>
                   {plan.features.map((f) => (
@@ -113,7 +82,7 @@ export function PricingSection() {
           </ul>
         </div>
         <p className="mt-4 text-[0.8125rem] text-[var(--cs-muted)]">
-          Prices shown are indicative starting prices per month. Final scope, deliverables and price are confirmed in your written quotation. Online checkout is not available; every plan starts with an enquiry.
+          Every plan is quoted at competitive rates for your market. Final scope, deliverables and price are confirmed in your written quotation before work begins.
         </p>
       </Container>
     </section>

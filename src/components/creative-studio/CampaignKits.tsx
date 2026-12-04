@@ -1,15 +1,13 @@
 'use client';
 
-import { CAMPAIGN_KITS, formatPrice } from '@/lib/creative-studio/data';
-import { CountrySelector } from './CountrySelector';
-import { AnimatedPrice } from './PricingSection';
+import { CAMPAIGN_KITS } from '@/lib/creative-studio/data';
 import { Reveal } from './Reveal';
 import { useStudio } from './StudioContext';
 import styles from './creative-studio.module.css';
 import { Container, cx, SectionHeading } from './ui';
 
 export function CampaignKits() {
-  const { country, requestQuote } = useStudio();
+  const { requestQuote } = useStudio();
 
   return (
     <section id="kits" aria-labelledby="cs-kits-title" className="border-t border-[var(--cs-line)] bg-[var(--cs-sage)] py-20 sm:py-28">
@@ -23,12 +21,7 @@ export function CampaignKits() {
               Ready-made kits for <em className="italic">the moments that matter.</em>
             </>
           }
-          intro="A bundled set of creatives for one clear goal, at one example price. Exact deliverables are confirmed in your quotation."
-          aside={
-            <div className="mt-6">
-              <CountrySelector />
-            </div>
-          }
+          intro="A bundled set of creatives for one clear goal, at a competitive fixed rate. Exact deliverables are confirmed in your quotation."
         />
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -47,8 +40,8 @@ export function CampaignKits() {
                 ))}
               </ul>
               <div className="mt-6 border-t border-[var(--cs-line)] pt-5">
-                <p className="text-[0.75rem] text-[var(--cs-muted)]">Example price</p>
-                <AnimatedPrice value={formatPrice(country, k.prices[country])} className={cx(styles.serif, 'mt-1 block text-[2.25rem] leading-none text-[var(--cs-ink)]')} />
+                <p className="text-[0.75rem] text-[var(--cs-muted)]">Competitive fixed rate</p>
+                <p className={cx(styles.serif, 'mt-1 text-[1.75rem] leading-none text-[var(--cs-ink)]')}>Quote on request</p>
               </div>
               <button
                 type="button"

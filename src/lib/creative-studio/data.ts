@@ -1,10 +1,11 @@
 /**
  * HOPEPITOME CREATIVE STUDIO — EDITABLE PAGE CONTENT
  *
- * All copy, prices and sample data for /creative-studio live here so the
- * studio team can update them without touching component code.
+ * All copy and sample data for /creative-studio live here so the studio team
+ * can update them without touching component code.
  *
- * Prices are indicative starting prices. Portfolio items and the special-days
+ * No prices are published on the page: every package and service is quoted
+ * on request at competitive rates. Portfolio items and the special-days
  * calendar are demonstration samples, not client work or real dates.
  */
 
@@ -22,14 +23,6 @@ export const COUNTRIES: Record<CountryCode, CountryInfo> = {
   AE: { code: 'AE', label: 'United Arab Emirates', shortLabel: 'UAE', currency: 'AED' },
 };
 
-const inrFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-const aedFormatter = new Intl.NumberFormat('en-AE', { maximumFractionDigits: 0 });
-
-export function formatPrice(country: CountryCode, amount: number): string {
-  return country === 'IN' ? `₹${inrFormatter.format(amount)}` : `AED ${aedFormatter.format(amount)}`;
-}
-
-export type Prices = Record<CountryCode, number>;
 
 /* -------------------------------------------------------------------------- */
 /* Navigation                                                                 */
@@ -414,7 +407,6 @@ export interface Plan {
   id: string;
   name: string;
   tagline: string;
-  prices: Prices;
   highlighted?: boolean;
   features: string[];
 }
@@ -424,14 +416,14 @@ export const PLANS: Plan[] = [
     id: 'creative-starter',
     name: 'Creative Starter',
     tagline: 'A steady, professional presence on one platform.',
-    prices: { IN: 2999, AE: 299 },
+   
     features: ['8 static posts', '4 stories', 'Monthly content calendar', 'Basic captions', '1 platform'],
   },
   {
     id: 'social-growth',
     name: 'Social Growth',
     tagline: 'More formats, two platforms and publishing handled for you.',
-    prices: { IN: 5999, AE: 599 },
+   
     highlighted: true,
     features: [
       '12 static posts',
@@ -447,7 +439,7 @@ export const PLANS: Plan[] = [
     id: 'brand-presence-pro',
     name: 'Brand Presence Pro',
     tagline: 'A planned, managed brand presence with strategy behind it.',
-    prices: { IN: 9999, AE: 999 },
+   
     features: [
       '16 static posts',
       '12 stories',
@@ -464,30 +456,27 @@ export const PLANS: Plan[] = [
 export const PLAN_EXCLUSIONS = ['Ad spend', 'Photography', 'Video shoots', 'Translations', 'Additional services'];
 
 /* -------------------------------------------------------------------------- */
-/* One-time creative services (indicative starting prices)                    */
+/* One-time creative services (quoted on request)                            */
 /* -------------------------------------------------------------------------- */
 
 export interface OneTimeService {
   id: string;
   name: string;
   note: string;
-  /** null = priced on quotation only */
-  prices: Prices | null;
-  onwards?: boolean;
   /** Service pre-selected in the enquiry form */
   service: string;
 }
 
 export const ONE_TIME_SERVICES: OneTimeService[] = [
-  { id: 'poster', name: 'Poster', note: 'Single design, standard layout', prices: { IN: 399, AE: 35 }, service: 'Promotional Posters' },
-  { id: 'premium-poster', name: 'Premium poster', note: 'Detailed composition & finishing', prices: { IN: 699, AE: 65 }, service: 'Promotional Posters' },
-  { id: 'flyer', name: 'Flyer', note: 'Single page, print-ready', prices: { IN: 699, AE: 75 }, service: 'Flyers & Brochures' },
-  { id: 'carousel', name: 'Carousel', note: 'Multi-slide social carousel', prices: { IN: 999, AE: 120 }, service: 'Instagram & Facebook Content' },
-  { id: 'calendar', name: 'Calendar', note: 'Corporate or digital calendar', prices: { IN: 1499, AE: 180 }, service: 'Corporate Calendars' },
-  { id: 'brochure', name: 'Brochure', note: 'Bi-fold, tri-fold or multi-page', prices: { IN: 1999, AE: 250 }, onwards: true, service: 'Flyers & Brochures' },
-  { id: 'reel', name: 'Reel editing', note: 'From your supplied footage', prices: { IN: 799, AE: 90 }, onwards: true, service: 'Reels & Video Editing' },
-  { id: 'logo', name: 'Logo', note: 'Concepts, refinement & files', prices: { IN: 1999, AE: 250 }, onwards: true, service: 'Branding & Identity' },
-  { id: 'business-profile', name: 'Business profile', note: 'Company profile document', prices: null, service: 'Flyers & Brochures' },
+  { id: 'poster', name: 'Poster', note: 'Single design, standard layout', service: 'Promotional Posters' },
+  { id: 'premium-poster', name: 'Premium poster', note: 'Detailed composition & finishing', service: 'Promotional Posters' },
+  { id: 'flyer', name: 'Flyer', note: 'Single page, print-ready', service: 'Flyers & Brochures' },
+  { id: 'carousel', name: 'Carousel', note: 'Multi-slide social carousel', service: 'Instagram & Facebook Content' },
+  { id: 'calendar', name: 'Calendar', note: 'Corporate or digital calendar', service: 'Corporate Calendars' },
+  { id: 'brochure', name: 'Brochure', note: 'Bi-fold, tri-fold or multi-page', service: 'Flyers & Brochures' },
+  { id: 'reel', name: 'Reel editing', note: 'From your supplied footage', service: 'Reels & Video Editing' },
+  { id: 'logo', name: 'Logo', note: 'Concepts, refinement & files', service: 'Branding & Identity' },
+  { id: 'business-profile', name: 'Business profile', note: 'Company profile document', service: 'Flyers & Brochures' },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -499,7 +488,6 @@ export interface CampaignKit {
   name: string;
   forWhom: string;
   typically: string[];
-  prices: Prices;
 }
 
 export const CAMPAIGN_KITS: CampaignKit[] = [
@@ -508,28 +496,28 @@ export const CAMPAIGN_KITS: CampaignKit[] = [
     name: 'Business Launch Kit',
     forWhom: 'For new shops, clinics, cafés and service businesses opening their doors.',
     typically: ['Opening announcement', 'Countdown stories', 'Launch offer creative'],
-    prices: { IN: 1999, AE: 199 },
+   
   },
   {
     id: 'seasonal-promotion',
     name: 'Seasonal Promotion Kit',
     forWhom: 'For sales, summer offers, back-to-school and year-end campaigns.',
     typically: ['Offer poster', 'Social post set', 'Story variants'],
-    prices: { IN: 1499, AE: 149 },
+   
   },
   {
     id: 'festival-branding',
     name: 'Festival Branding Kit',
     forWhom: 'For a single festival or national day, greeting and offer together.',
     typically: ['Greeting post', 'Offer creative', 'Story adaptation'],
-    prices: { IN: 999, AE: 99 },
+   
   },
   {
     id: 'monthly-content',
     name: 'Monthly Content Kit',
     forWhom: 'For teams who publish themselves and need a ready month of designs.',
     typically: ['Planned post designs', 'Story designs', 'Caption suggestions'],
-    prices: { IN: 1999, AE: 199 },
+   
   },
 ];
 
@@ -559,7 +547,7 @@ export const WHY_CHOOSE_US = [
   { title: 'India & UAE coverage', text: 'One studio that understands both markets, their occasions and their audiences.' },
   { title: 'Predictable packages', text: 'Fixed monthly deliverables, so you know exactly what you are getting each month.' },
   { title: 'Creative quality', text: 'Considered layouts and typography, not template swaps with your logo dropped in.' },
-  { title: 'Transparent pricing', text: 'Starting prices are published here, and the final scope is confirmed in writing.' },
+  { title: 'Competitive rates', text: 'Fair, competitive pricing for every scope, with a clear written quotation before any work begins.' },
   { title: 'Direct communication', text: 'You talk to the people doing the work, not a chain of account managers.' },
 ];
 
@@ -601,7 +589,7 @@ export const INDUSTRIES: { name: string; icon: IndustryIcon; note: string }[] = 
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'How is pricing decided?',
-    a: 'The prices on this page are indicative starting prices. Your final price depends on scope, number of designs, complexity and turnaround, and is always confirmed in a written quotation before any work starts.',
+    a: 'We offer competitive rates tailored to your scope. Pricing depends on the number of designs, complexity and turnaround, and is always confirmed in a written quotation before any work starts. Send us an enquiry and we will prepare one for you.',
   },
   {
     q: 'How many revisions are included?',
@@ -625,7 +613,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Do you serve both India and the UAE?',
-    a: 'Yes. We work with businesses in India and the UAE remotely, with pricing in INR or AED. Use the country selector on this page to see the prices that apply to you.',
+    a: 'Yes. We work with businesses in India and the UAE remotely, with quotations in INR or AED.',
   },
   {
     q: 'Do we receive the source files?',

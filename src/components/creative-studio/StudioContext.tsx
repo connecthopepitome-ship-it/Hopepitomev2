@@ -24,7 +24,7 @@ const STORAGE_KEY = 'hp-creative-studio-country';
 
 /**
  * Page-level state for /creative-studio: the selected market (India / UAE),
- * shared by every price list and the enquiry form, and a "request a quote"
+ * shared by the special-days sample and the enquiry form, and a "request a quote"
  * action that pre-fills the form and scrolls to it.
  */
 export function StudioProvider({ children }: { children: ReactNode }) {

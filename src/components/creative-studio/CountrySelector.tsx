@@ -11,7 +11,7 @@ const ORDER: CountryCode[] = ['IN', 'AE'];
  * Accessible two-option market switch (radio group semantics with arrow-key
  * support). Every instance controls the same page-wide country state.
  */
-export function CountrySelector({ label = 'Show prices for', tone = 'ink' }: { label?: string; tone?: 'ink' | 'night' }) {
+export function CountrySelector({ label = 'Show for', tone = 'ink' }: { label?: string; tone?: 'ink' | 'night' }) {
   const { country, setCountry } = useStudio();
   const labelId = useId();
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -67,7 +67,7 @@ export function CountrySelector({ label = 'Show prices for', tone = 'ink' }: { l
                     : 'text-[var(--cs-ink-soft)] hover:bg-[var(--cs-paper-deep)]'
               )}
             >
-              {code === 'IN' ? 'India · INR' : 'UAE · AED'}
+              {code === 'IN' ? 'India' : 'UAE'}
             </button>
           );
         })}
